@@ -21,29 +21,30 @@ CloudTube lets you upload videos to YouTube without downloading them to your com
 Source (Drive / URL / Torrent)  →  Colab VM (/tmp)  →  YouTube
 ```
 
-Two ways to use it:
+Three ways to use it:
 
-| | Colab Notebook | Telegram Bot |
-|---|---|---|
-| **File** | `youtube_cloud_uploader.ipynb` | `telegram_bot.ipynb` |
-| **How** | Fill a form, click play | Message the bot from Telegram |
-| **Best for** | Quick one-off uploads | Uploading on the go from your phone |
+| | Colab Notebook | Lightning AI | Telegram Bot |
+|---|---|---|---|
+| **File** | `youtube_cloud_uploader.ipynb` | `lightning_uploader.ipynb` | `telegram_bot.ipynb` |
+| **Platform** | Google Colab | Lightning AI | Colab (runs the bot) |
+| **How** | Fill a form, click play | Fill a form, click play | Message the bot from Telegram |
+| **Best for** | Quick one-off uploads | Persistent setup, no bans | Uploading on the go from phone |
 
 ---
 
 ## Features
 
-| Feature | Colab | Telegram Bot |
-|---------|:-----:|:------------:|
-| Upload from Google Drive | :white_check_mark: | :white_check_mark: |
-| Upload from direct URL | :white_check_mark: | :white_check_mark: |
-| Upload from torrent / magnet link | :white_check_mark: | :white_check_mark: |
-| Batch upload (Drive folder) | :white_check_mark: | :white_check_mark: |
-| Resumable uploads with auto-retry | :white_check_mark: | :white_check_mark: |
-| Progress tracking | :white_check_mark: | :white_check_mark: |
-| Privacy control (private/unlisted/public) | :white_check_mark: | :white_check_mark: |
-| Persistent auth (saved to Google Drive) | :white_check_mark: | :white_check_mark: |
-| Works from mobile | :white_check_mark: | :white_check_mark: |
+| Feature | Colab | Lightning AI | Telegram Bot |
+|---------|:-----:|:------------:|:------------:|
+| Upload from Google Drive | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Upload from direct URL | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Upload from torrent / magnet link | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Batch upload (Drive folder) | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Resumable uploads with auto-retry | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Privacy control (private/unlisted/public) | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Persistent auth | Google Drive | Local disk | Google Drive |
+| Install deps once | :x: (every session) | :white_check_mark: | :x: (every session) |
+| No abuse ban risk | :x: | :white_check_mark: | :x: |
 
 ---
 
@@ -56,7 +57,17 @@ Two ways to use it:
 3. Authenticate with YouTube (one-time — token saves to your Google Drive)
 4. Pick an upload cell (Drive / URL / Torrent / Batch), fill in the form, run it
 
-### Option B: Telegram Bot
+### Option B: Lightning AI (recommended — no bans, persistent setup)
+
+1. Sign up at [lightning.ai](https://lightning.ai/) (free)
+2. Create a new Studio (free CPU is enough)
+3. Open Terminal and run once: `pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-python-client requests && sudo apt-get install -y aria2`
+4. Upload or clone [`lightning_uploader.ipynb`](lightning_uploader.ipynb)
+5. Run cell 1 (Setup) — authenticate with YouTube once
+6. Run whichever upload cell you need (URL / Drive / Torrent / Batch)
+7. Next time: just open the Studio, run cell 1 + upload cell — deps and token are already saved
+
+### Option C: Telegram Bot
 
 1. Create a bot via [@BotFather](https://t.me/BotFather) on Telegram — copy the token
 2. Get your user ID from [@userinfobot](https://t.me/userinfobot)
@@ -183,6 +194,7 @@ The bundled credentials work out of the box. If you want your own API quota:
 ```
 CloudTube/
 ├── youtube_cloud_uploader.ipynb   # Colab notebook (form-based uploads)
+├── lightning_uploader.ipynb       # Lightning AI notebook (persistent, no bans)
 ├── telegram_bot.ipynb             # Colab notebook (Telegram bot)
 ├── client_secret.json             # OAuth credentials (auto-fetched)
 └── README.md
